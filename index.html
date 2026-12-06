@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technical case studies by Melissa Miranda, Full Stack Developer and Squad Lead. Explore weighted pathfinding, quantum simulation, and a production web application.">
+  <meta name="theme-color" content="#101615">
+  <title>Melissa Miranda · Engineering Portfolio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/route.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell top">
+    <a class="brand" href="#main">Melissa Miranda</a>
+    <nav aria-label="Main navigation"><a href="#work">Case studies</a><a href="#approach">Approach</a><a href="https://github.com/MelissaMirandaMM">GitHub ↗</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <p class="eyebrow">Full Stack Developer · Squad Lead</p>
+        <h1 id="intro">AI-driven<br>engineering<span>.</span></h1>
+        <p class="intro">I build software across product, backend systems, and AI. These case studies show how I model a problem, choose a design, and verify what it does.</p>
+        <a class="cta" href="#work">Explore the case studies <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="lab" aria-labelledby="lab-title">
+        <div class="lab-heading"><p class="eyebrow">Interactive demo</p><h2 id="lab-title">The cheapest path</h2></div>
+        <p>Switch the cost model to see when a detour pays off.</p>
+        <fieldset><legend class="sr-only">Cost model</legend>
+          <label><input type="radio" name="cost" value="weighted" checked> Weighted terrain</label>
+          <label><input type="radio" name="cost" value="uniform"> Uniform cost</label>
+        </fieldset>
+        <div id="route-grid" class="route-grid" aria-hidden="true"></div>
+        <p id="route-result" class="route-result" role="status"></p>
+        <div class="legend" aria-label="Map legend"><span><i class="terrain"></i> Costly terrain</span><span><i class="route"></i> Chosen route</span></div>
+      </aside>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-intro"><p class="eyebrow">Selected work</p><h2 id="work-title">Technical case studies</h2></div>
+      <article id="pathfinding" class="case">
+        <div><p class="eyebrow">Search algorithms</p><h3>Autonomous navigation on weighted maps</h3><p class="stack">Python · A* · Matplotlib</p></div>
+        <div>
+          <p>The agent navigates a main map and several dungeons. Movement is limited to four directions, blocked tiles are excluded, and entering different terrain types has different costs.</p>
+          <dl>
+            <dt>Design</dt><dd>A* uses a heap-backed frontier, Manhattan distance, and a best-known cost per cell. Predecessors reconstruct the route. The visual runner composes separate searches to reach a dungeon, collect its objective, and return to the entrance.</dd>
+            <dt>Trade-off</dt><dd>The visual runner follows a fixed dungeon order. Optimizing the full mission would also require comparing visit orders. For a small number of objectives, I would compute pairwise route costs and enumerate orders before considering a more scalable planner.</dd>
+            <dt>How to check it</dt><dd>Compare A* against the same search with a zero heuristic on small maps. Check that every step is legal and the reported cost equals the sum of entered terrain costs. The browser demo uses a separate, simplified grid to illustrate the cost model.</dd>
+          </dl>
+          <a class="source" href="https://github.com/MelissaMirandaMM/gameMasmorra">View the Python project ↗</a>
+        </div>
+      </article>
+      <article id="quantum" class="case">
+        <div><p class="eyebrow">Computational research</p><h3>From quantum cognition theory to simulation</h3><p class="stack">Python · Qiskit · Aer</p></div>
+        <div>
+          <p>My Computer Engineering undergraduate research explored how the order of operations can affect a model of decision-making. One public experiment builds and samples a two-qubit Bell circuit.</p>
+          <dl>
+            <dt>Experiment</dt><dd>A Hadamard gate and a controlled-NOT prepare the Bell state. The versioned Python script measures both qubits, runs 1,000 shots on Aer, and plots a histogram. An ideal simulator should yield only 00 and 11, with sampling variation around an even split.</dd>
+            <dt>Evidence</dt><dd>A correlation histogram checks expected outcomes in one basis. An order-effect experiment needs separately defined measurement operators and a comparison of sequences A→B and B→A. The repository README describes the wider research workflow, including Cirq and NumPy; the published script implements the Qiskit experiment.</dd>
+            <dt>How I would extend it</dt><dd>Pin dependencies, record simulator seeds, and add an exact statevector check alongside shot-based sampling. Then compare sequential probabilities against a commuting control.</dd>
+          </dl>
+          <a class="source" href="https://github.com/MelissaMirandaMM/Ferramentas">View the research repository ↗</a>
+        </div>
+      </article>
+      <article id="product" class="case">
+        <div><p class="eyebrow">Product engineering</p><h3>Acompanha Candidatura</h3><p class="stack">React · TypeScript · Supabase · Vercel</p></div>
+        <div>
+          <p>A deployed application tracker for job searches. Each application moves through a hiring pipeline and can have its own ordered stages, notes, and optional interview dates.</p>
+          <dl>
+            <dt>Data and access</dt><dd>Postgres stores applications and their stages in related tables. Supabase Auth identifies the user, and row-level policies enforce ownership. Stage policies derive ownership from the parent application.</dd>
+            <dt>Product decisions</dt><dd>Pipeline state and stage progress are separate. An application can be rejected directly after submission, and a scheduled stage can exist before its date is known. Only future stages with dates appear on the agenda.</dd>
+            <dt>Verification</dt><dd>The project was checked with two separate database users for data isolation and with browser tests for pipeline transitions and stage management. Database migrations are versioned separately from the frontend deployment.</dd>
+          </dl>
+          <a class="source" href="https://acompanhacandidatura.vercel.app/">Open the deployed application ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="approach" class="approach" aria-labelledby="approach-title">
+      <div><p class="eyebrow">Engineering approach</p><h2 id="approach-title">Make the work verifiable.</h2></div>
+      <div>
+        <p>My client work includes production CRMs, backend integrations, and AI agents. The clients own those repositories. I share public and personal projects here to make the technical decisions inspectable.</p>
+        <p>My approach to AI-assisted engineering starts with defining success and identifying where bad output could affect users or data. I use small, reviewable changes, representative checks, and human review for decisions with meaningful consequences.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Melissa Miranda</span><a href="https://github.com/MelissaMirandaMM">GitHub ↗</a></footer>
+</body>
+</html>
