@@ -34,7 +34,7 @@ h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(3rem, 8.5vw
 .cta:hover { background: #193b90; color: var(--white); }
 .text-link,.source { color: var(--accent); font-weight: 650; }
 .section-intro h2,.approach h2 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(1.9rem, 4.5vw, 3rem); }
-.case-index { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; margin-block: .9rem 1.55rem; }
+.case-index { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: .9rem 1.55rem; }
 .case-index a { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: .15rem .6rem; padding: .9rem; background: var(--white); border: 1px solid var(--line); border-radius: .4rem; }
 .case-index a:hover { background: var(--wash); }
 .case-index a span:first-child { grid-column: 1/-1; }
