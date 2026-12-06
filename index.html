@@ -17,27 +17,35 @@
   </header>
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="intro">
-      <div>
-        <p class="eyebrow">Full Stack Developer · Squad Lead</p>
-        <h1 id="intro">AI-driven<br>engineering<span>.</span></h1>
-        <p class="intro">I build software across product, backend systems, and AI. These case studies show how I model a problem, choose a design, and verify what it does.</p>
-        <a class="cta" href="#work">Explore the case studies <span aria-hidden="true">↓</span></a>
+      <p class="eyebrow">Engineering portfolio</p>
+      <h1 id="intro">Melissa Miranda</h1>
+      <p class="hero-role">Full-stack engineering · AI-driven technical leadership</p>
+      <p class="intro">I’m a Full Stack Developer and Squad Lead. My work spans production CRMs, backend integrations, and AI agents. These public case studies show how I make technical decisions and check the results.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#work">View case studies <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="https://github.com/MelissaMirandaMM">GitHub profile ↗</a>
       </div>
-      <aside class="lab" aria-labelledby="lab-title">
-        <div class="lab-heading"><p class="eyebrow">Interactive demo</p><h2 id="lab-title">The cheapest path</h2></div>
-        <p>Switch the cost model to see when a detour pays off.</p>
-        <fieldset><legend class="sr-only">Cost model</legend>
-          <label><input type="radio" name="cost" value="weighted" checked> Weighted terrain</label>
-          <label><input type="radio" name="cost" value="uniform"> Uniform cost</label>
-        </fieldset>
-        <div id="route-grid" class="route-grid" aria-hidden="true"></div>
-        <p id="route-result" class="route-result" role="status"></p>
-        <div class="legend" aria-label="Map legend"><span><i class="terrain"></i> Costly terrain</span><span><i class="route"></i> Chosen route</span></div>
-      </aside>
     </section>
 
     <section id="work" aria-labelledby="work-title">
-      <div class="section-intro"><p class="eyebrow">Selected work</p><h2 id="work-title">Technical case studies</h2></div>
+      <div class="section-intro"><h2 id="work-title">Technical case studies</h2></div>
+      <nav class="case-index" aria-label="Case study index">
+        <a href="#product"><span>Product engineering</span><strong>Application tracker</strong><span aria-hidden="true">↓</span></a>
+        <a href="#pathfinding"><span>Search algorithms</span><strong>Weighted pathfinding</strong><span aria-hidden="true">↓</span></a>
+        <a href="#quantum"><span>Computational research</span><strong>Quantum simulation</strong><span aria-hidden="true">↓</span></a>
+      </nav>
+      <article id="product" class="case">
+        <div><p class="eyebrow">Product engineering</p><h3>Acompanha Candidatura</h3><p class="stack">React · TypeScript · Supabase · Vercel</p></div>
+        <div>
+          <p>A deployed application tracker for job searches. Each application moves through a hiring pipeline and can have its own ordered stages, notes, and optional interview dates.</p>
+          <dl>
+            <dt>Data and access</dt><dd>Postgres stores applications and their stages in related tables. Supabase Auth identifies the user, and row-level policies enforce ownership. Stage policies derive ownership from the parent application.</dd>
+            <dt>Product decisions</dt><dd>Pipeline state and stage progress are separate. An application can be rejected directly after submission, and a scheduled stage can exist before its date is known. Only future stages with dates appear on the agenda.</dd>
+            <dt>Verification</dt><dd>The project was checked with two separate database users for data isolation and with browser tests for pipeline transitions and stage management. Database migrations are versioned separately from the frontend deployment.</dd>
+          </dl>
+          <a class="source" href="https://acompanhacandidatura.vercel.app/">Open the deployed application ↗</a>
+        </div>
+      </article>
       <article id="pathfinding" class="case">
         <div><p class="eyebrow">Search algorithms</p><h3>Autonomous navigation on weighted maps</h3><p class="stack">Python · A* · Matplotlib</p></div>
         <div>
@@ -49,6 +57,17 @@
           </dl>
           <a class="source" href="https://github.com/MelissaMirandaMM/gameMasmorra">View the Python project ↗</a>
         </div>
+        <aside class="lab" aria-labelledby="lab-title">
+        <div class="lab-heading"><p class="eyebrow">A* demonstration</p><h2 id="lab-title">When a detour costs less</h2></div>
+        <p>Compare the routes on the same grid. Costly tiles count as seven moves in the weighted model.</p>
+        <fieldset><legend class="sr-only">Cost model</legend>
+          <label><input type="radio" name="cost" value="weighted" checked> Weighted terrain</label>
+          <label><input type="radio" name="cost" value="uniform"> Uniform cost</label>
+        </fieldset>
+        <div id="route-grid" class="route-grid" aria-hidden="true"></div>
+        <p id="route-result" class="route-result" role="status"></p>
+        <div class="legend" aria-label="Map legend"><span><i class="terrain"></i> Costly terrain</span><span><i class="route"></i> Chosen route</span></div>
+      </aside>
       </article>
       <article id="quantum" class="case">
         <div><p class="eyebrow">Computational research</p><h3>From quantum cognition theory to simulation</h3><p class="stack">Python · Qiskit · Aer</p></div>
@@ -62,24 +81,12 @@
           <a class="source" href="https://github.com/MelissaMirandaMM/Ferramentas">View the research repository ↗</a>
         </div>
       </article>
-      <article id="product" class="case">
-        <div><p class="eyebrow">Product engineering</p><h3>Acompanha Candidatura</h3><p class="stack">React · TypeScript · Supabase · Vercel</p></div>
-        <div>
-          <p>A deployed application tracker for job searches. Each application moves through a hiring pipeline and can have its own ordered stages, notes, and optional interview dates.</p>
-          <dl>
-            <dt>Data and access</dt><dd>Postgres stores applications and their stages in related tables. Supabase Auth identifies the user, and row-level policies enforce ownership. Stage policies derive ownership from the parent application.</dd>
-            <dt>Product decisions</dt><dd>Pipeline state and stage progress are separate. An application can be rejected directly after submission, and a scheduled stage can exist before its date is known. Only future stages with dates appear on the agenda.</dd>
-            <dt>Verification</dt><dd>The project was checked with two separate database users for data isolation and with browser tests for pipeline transitions and stage management. Database migrations are versioned separately from the frontend deployment.</dd>
-          </dl>
-          <a class="source" href="https://acompanhacandidatura.vercel.app/">Open the deployed application ↗</a>
-        </div>
-      </article>
     </section>
 
     <section id="approach" class="approach" aria-labelledby="approach-title">
-      <div><p class="eyebrow">Engineering approach</p><h2 id="approach-title">Make the work verifiable.</h2></div>
+      <div><h2 id="approach-title">Engineering approach</h2></div>
       <div>
-        <p>My client work includes production CRMs, backend integrations, and AI agents. The clients own those repositories. I share public and personal projects here to make the technical decisions inspectable.</p>
+        <p>Client-owned repositories remain private. The examples here use public code, personal projects, and an explanation of the decisions behind them.</p>
         <p>My approach to AI-assisted engineering starts with defining success and identifying where bad output could affect users or data. I use small, reviewable changes, representative checks, and human review for decisions with meaningful consequences.</p>
       </div>
     </section>
