@@ -11,6 +11,10 @@ I’m a Full Stack Developer and Squad Lead. My work spans production CRMs, back
 
 ## Autonomous navigation on weighted maps
 
+![A* route across the original Game Masmorra map](assets/game-masmorra-route.png)
+
+The figure uses the original map and the route returned by the repository’s A* implementation. This run found 24 moves at a total terrain cost of 370.
+
 [Python implementation](https://github.com/MelissaMirandaMM/gameMasmorra)
 
 The agent searches a four-direction grid with blocked tiles and terrain-specific traversal costs. A* combines a heap-backed frontier with Manhattan distance, updates the best known cost for each cell, and reconstructs the route from predecessor links. The visual runner composes separate searches for travel to a dungeon, the internal objective, and the return trip.
@@ -18,6 +22,10 @@ The agent searches a four-direction grid with blocked tiles and terrain-specific
 The runner follows a fixed visit order. A mission-level optimizer would have to compare routes between objectives, then choose the visit order separately. On small maps, I would check A* against a zero-heuristic search and recompute the cost from the returned path.
 
 ## Quantum cognition and decision theory
+
+![Measured bit-string counts from 1,000 Qiskit Aer shots](assets/ferramentas-bell.png)
+
+A run of the repository’s script produced 514 measurements of `00` and 486 of `11`. The simulator samples the circuit, so repeated runs can give different counts.
 
 [Research repository](https://github.com/MelissaMirandaMM/Ferramentas)
 

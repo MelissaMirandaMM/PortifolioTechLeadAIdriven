@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Technical case studies by Melissa Miranda, Full Stack Developer and Squad Lead. Explore weighted pathfinding and quantum simulation.">
-  <meta name="theme-color" content="#101615">
+  <meta name="theme-color" content="#172a41">
   <title>Melissa Miranda · Engineering Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./route.js"></script>
@@ -29,10 +29,26 @@
 
     <section id="work" aria-labelledby="work-title">
       <div class="section-intro"><h2 id="work-title">Technical case studies</h2></div>
-      <nav class="case-index" aria-label="Case study index">
-        <a href="#pathfinding"><span>Search algorithms</span><strong>Game Masmorra</strong><span aria-hidden="true">↓</span></a>
-        <a href="#quantum"><span>Computational research</span><strong>Ferramentas</strong><span aria-hidden="true">↓</span></a>
-      </nav>
+      <div class="case-index">
+        <figure class="case-preview">
+          <img src="./assets/game-masmorra-route.png" width="1298" height="770"
+            alt="The route computed by A* across the main map from the start to the first dungeon">
+          <figcaption>
+            <p class="eyebrow">Game Masmorra · Python</p>
+            <h3><a href="#pathfinding">Weighted pathfinding</a></h3>
+            <p>A run on the repository’s original map found a 24-move route to the first dungeon with a terrain cost of 370.</p>
+          </figcaption>
+        </figure>
+        <figure class="case-preview">
+          <img src="./assets/ferramentas-bell.png" width="1298" height="770"
+            alt="Histogram of counts for bit strings 00 and 11 from 1,000 simulator shots">
+          <figcaption>
+            <p class="eyebrow">Ferramentas · Qiskit Aer</p>
+            <h3><a href="#quantum">Bell-state simulation</a></h3>
+            <p>In 1,000 simulator shots, the repository’s Bell circuit returned 514 measurements of 00 and 486 of 11.</p>
+          </figcaption>
+        </figure>
+      </div>
       <article id="pathfinding" class="case">
         <div><p class="eyebrow">Search algorithms</p><h3>Autonomous navigation on weighted maps</h3><p class="stack">Python · A* · Matplotlib</p></div>
         <div>
